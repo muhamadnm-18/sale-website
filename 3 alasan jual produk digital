@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promo — 3 Alasan Produk Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #FFD700;
+    --gold2: #FFA500;
+    --cyan: #00F0FF;
+    --dark: #050510;
+    --dark2: #0A0A20;
+    --white: #FFFFFF;
+    --gray: #8888AA;
+  }
+
+  body {
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 30px 20px;
+    font-family: 'DM Sans', sans-serif;
+    gap: 20px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .btn {
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .btn:hover, .btn.active {
+    background: var(--gold);
+    color: #000;
+  }
+
+  .label {
+    color: var(--gray);
+    font-size: 12px;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: -10px;
+  }
+
+  /* ── SLIDE WRAPPER (TikTok 9:16) ── */
+  .slide {
+    width: 360px;
+    height: 640px;
+    position: relative;
+    overflow: hidden;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #222;
+  }
+  .slide.active { display: flex; }
+
+  /* ════════════════════════════════
+     SLIDE 0 — COVER / HOOK
+  ════════════════════════════════ */
+  #s0 {
+    background: var(--dark);
+  }
+
+  /* animated grid */
+  #s0 .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,215,0,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,215,0,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 8s linear infinite;
+  }
+  @keyframes gridMove {
+    0%   { background-position: 0 0; }
+    100% { background-position: 40px 40px; }
+  }
+
+  #s0 .glow-orb {
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,215,0,0.15), transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+    animation: pulse 3s ease-in-out infinite alternate;
+  }
+  @keyframes pulse {
+    from { opacity: 0.6; transform: translate(-50%, -60%) scale(0.95); }
+    to   { opacity: 1;   transform: translate(-50%, -60%) scale(1.05); }
+  }
+
+  #s0 .tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    border: 1px solid var(--cyan);
+    padding: 5px 14px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+    position: relative; z-index: 2;
+  }
+
+  #s0 .hook-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 120px;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeUp 0.8s 0.15s ease both;
+    position: relative; z-index: 2;
+  }
+
+  #s0 .hook-word {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 42px;
+    letter-spacing: 6px;
+    color: var(--white);
+    margin-top: -8px;
+    animation: fadeUp 0.8s 0.3s ease both;
+    position: relative; z-index: 2;
+  }
+
+  #s0 .hook-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--gray);
+    text-align: center;
+    line-height: 1.6;
+    max-width: 280px;
+    margin-top: 18px;
+    animation: fadeUp 0.8s 0.45s ease both;
+    position: relative; z-index: 2;
+  }
+
+  #s0 .hook-sub span {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  #s0 .swipe-hint {
+    position: absolute;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: bounceUp 1.5s ease-in-out infinite;
+    z-index: 2;
+  }
+  #s0 .swipe-hint span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    font-family: 'Syne', sans-serif;
+  }
+  #s0 .swipe-hint .arrow {
+    width: 20px; height: 20px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg);
+  }
+  @keyframes bounceUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  #s0 .corner-tl, #s0 .corner-br {
+    position: absolute;
+    width: 40px; height: 40px;
+    z-index: 2;
+  }
+  #s0 .corner-tl {
+    top: 20px; left: 20px;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+  }
+  #s0 .corner-br {
+    bottom: 20px; right: 20px;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+  }
+
+  /* ════════════════════════════════
+     SLIDES 1–3 — ALASAN
+  ════════════════════════════════ */
+  .reason-slide {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reason-slide .bg-num {
+    position: absolute;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 260px;
+    line-height: 1;
+    font-weight: 400;
+    opacity: 0.04;
+    color: var(--white);
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .reason-slide .top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold2), var(--cyan));
+  }
+
+  .reason-slide .step-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .reason-slide .big-number {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 86px;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeUp 0.6s 0.1s ease both;
+    align-self: flex-start;
+    padding-left: 36px;
+  }
+
+  .reason-slide .content-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-left: 3px solid var(--gold);
+    padding: 24px 28px;
+    margin: 12px 24px;
+    animation: fadeUp 0.6s 0.2s ease both;
+    position: relative; z-index: 1;
+  }
+
+  .reason-slide .reason-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .reason-slide .reason-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .reason-slide .reason-desc {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: #9999BB;
+    line-height: 1.7;
+  }
+
+  .reason-slide .reason-desc strong {
+    color: var(--white);
+  }
+
+  .reason-slide .icon-row {
+    display: flex;
+    gap: 12px;
+    margin: 20px 24px 0;
+    animation: fadeUp 0.6s 0.3s ease both;
+    position: relative; z-index: 1;
+  }
+
+  .reason-slide .stat-box {
+    flex: 1;
+    background: rgba(255,215,0,0.06);
+    border: 1px solid rgba(255,215,0,0.2);
+    padding: 14px 10px;
+    text-align: center;
+  }
+
+  .reason-slide .stat-val {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 32px;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .reason-slide .stat-lbl {
+    font-size: 9px;
+    color: var(--gray);
+    letter-spacing: 1px;
+    font-family: 'Syne', sans-serif;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .reason-slide .emoji-big {
+    font-size: 52px;
+    margin-bottom: 8px;
+    animation: fadeUp 0.6s 0.15s ease both;
+    position: relative; z-index: 1;
+    align-self: flex-start;
+    padding-left: 36px;
+  }
+
+  .reason-slide .account-tag {
+    position: absolute;
+    bottom: 22px;
+    right: 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(255,215,0,0.4);
+  }
+
+  /* ════════════════════════════════
+     SLIDE 4 — CTA
+  ════════════════════════════════ */
+  #s4 {
+    background: var(--dark);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #s4 .glow-ring {
+    position: absolute;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,215,0,0.1);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: ringPulse 2s ease-in-out infinite;
+  }
+  #s4 .glow-ring:nth-child(2) {
+    width: 260px; height: 260px;
+    animation-delay: 0.5s;
+    border-color: rgba(0,240,255,0.1);
+  }
+  @keyframes ringPulse {
+    0%, 100% { opacity: 0.4; transform: translate(-50%,-50%) scale(1); }
+    50%       { opacity: 1;   transform: translate(-50%,-50%) scale(1.03); }
+  }
+
+  #s4 .cta-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: fadeUp 0.7s ease both;
+    position: relative; z-index: 2;
+  }
+
+  #s4 .cta-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 48px;
+    letter-spacing: 2px;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    animation: fadeUp 0.7s 0.1s ease both;
+    position: relative; z-index: 2;
+  }
+
+  #s4 .cta-title span {
+    display: block;
+    font-size: 64px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  #s4 .cta-desc {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 270px;
+    margin: 16px auto 28px;
+    animation: fadeUp 0.7s 0.2s ease both;
+    position: relative; z-index: 2;
+  }
+
+  #s4 .cta-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #000;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 20px;
+    letter-spacing: 4px;
+    padding: 16px 40px;
+    border: none;
+    cursor: pointer;
+    animation: fadeUp 0.7s 0.3s ease both;
+    position: relative; z-index: 2;
+    display: block;
+  }
+
+  #s4 .cta-sub {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 14px;
+    letter-spacing: 2px;
+    font-family: 'Syne', sans-serif;
+    animation: fadeUp 0.7s 0.4s ease both;
+    position: relative; z-index: 2;
+  }
+
+  #s4 .cta-sub span { color: var(--gold); }
+
+  #s4 .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,215,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,215,0,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridMove 10s linear infinite;
+  }
+
+  /* ── SHARED UTILS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* slide counter dots */
+  .dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #333;
+    transition: background 0.3s, width 0.3s;
+    cursor: pointer;
+  }
+  .dot.active {
+    background: var(--gold);
+    width: 20px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="btn active" onclick="showSlide(0)">Cover</button>
+  <button class="btn" onclick="showSlide(1)">Alasan 1</button>
+  <button class="btn" onclick="showSlide(2)">Alasan 2</button>
+  <button class="btn" onclick="showSlide(3)">Alasan 3</button>
+  <button class="btn" onclick="showSlide(4)">CTA</button>
+</div>
+<p class="label">KLIK TOMBOL UNTUK PREVIEW TIAP SLIDE — SCREENSHOT TIAP SLIDE</p>
+
+<!-- ══ SLIDE 0: COVER ══ -->
+<div class="slide active" id="s0">
+  <div class="grid"></div>
+  <div class="glow-orb"></div>
+  <div class="corner-tl"></div>
+  <div class="corner-br"></div>
+
+  <div class="tag">Tips Bisnis Digital</div>
+  <div class="hook-num">3</div>
+  <div class="hook-word">ALASAN</div>
+  <div class="hook-sub">
+    Kenapa <span>Produk Digital</span><br>
+    jauh lebih menguntungkan<br>
+    dari produk fisik
+  </div>
+
+  <div class="swipe-hint">
+    <span>NEXT</span>
+    <div class="arrow"></div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 1: ALASAN 1 ══ -->
+<div class="slide reason-slide" id="s1" style="background: #050510; flex-direction: column; align-items: flex-start; justify-content: center;">
+  <div class="top-bar"></div>
+  <div class="bg-num" style="color:#FFD700">1</div>
+
+  <div class="step-label" style="padding-left:36px; margin-top: 20px;">Alasan · 01 dari 03</div>
+  <div class="emoji-big">🚚</div>
+
+  <div class="content-box">
+    <div class="reason-title">Tidak Ada<br><em>Ongkos Kirim</em></div>
+    <div class="reason-desc">
+      Produk digital dikirim otomatis lewat <strong>link</strong> — tidak perlu packing, tidak perlu ke ekspedisi, tidak perlu tunggu kurir.<br><br>
+      Pembeli bayar → link langsung dikirim → <strong>selesai.</strong>
+    </div>
+  </div>
+
+  <div class="icon-row">
+    <div class="stat-box">
+      <span class="stat-val">0</span>
+      <span class="stat-lbl">Ongkir</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-val">0</span>
+      <span class="stat-lbl">Packing</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-val">∞</span>
+      <span class="stat-lbl">Bisa Dikirim</span>
+    </div>
+  </div>
+
+  <div class="account-tag">@jasadigitalbyrul</div>
+</div>
+
+<!-- ══ SLIDE 2: ALASAN 2 ══ -->
+<div class="slide reason-slide" id="s2" style="background: #050510; flex-direction: column; align-items: flex-start; justify-content: center;">
+  <div class="top-bar"></div>
+  <div class="bg-num" style="color:#00F0FF">2</div>
+
+  <div class="step-label" style="padding-left:36px; margin-top: 20px; color: var(--gold);">Alasan · 02 dari 03</div>
+  <div class="emoji-big">📦</div>
+
+  <div class="content-box" style="border-left-color: var(--cyan);">
+    <div class="reason-title">Stok Tidak<br>Pernah <em style="color:var(--cyan)">Habis</em></div>
+    <div class="reason-desc">
+      Jual ke <strong>1 orang</strong> atau <strong>10.000 orang</strong> — produknya tetap ada. Tidak ada kata "habis" dalam kamus produk digital.<br><br>
+      Satu file = unlimited pembeli = <strong>unlimited cuan.</strong>
+    </div>
+  </div>
+
+  <div class="icon-row">
+    <div class="stat-box" style="border-color: rgba(0,240,255,0.2); background: rgba(0,240,255,0.05);">
+      <span class="stat-val" style="color:var(--cyan)">∞</span>
+      <span class="stat-lbl">Stok Tersedia</span>
+    </div>
+    <div class="stat-box" style="border-color: rgba(0,240,255,0.2); background: rgba(0,240,255,0.05);">
+      <span class="stat-val" style="color:var(--cyan)">24/7</span>
+      <span class="stat-lbl">Bisa Dijual</span>
+    </div>
+    <div class="stat-box" style="border-color: rgba(0,240,255,0.2); background: rgba(0,240,255,0.05);">
+      <span class="stat-val" style="color:var(--cyan)">Auto</span>
+      <span class="stat-lbl">Pengiriman</span>
+    </div>
+  </div>
+
+  <div class="account-tag">@jasadigitalbyrul</div>
+</div>
+
+<!-- ══ SLIDE 3: ALASAN 3 ══ -->
+<div class="slide reason-slide" id="s3" style="background: #050510; flex-direction: column; align-items: flex-start; justify-content: center;">
+  <div class="top-bar"></div>
+  <div class="bg-num" style="color:#FFA500">3</div>
+
+  <div class="step-label" style="padding-left:36px; margin-top: 20px; color: #FFA500;">Alasan · 03 dari 03</div>
+  <div class="emoji-big">💰</div>
+
+  <div class="content-box" style="border-left-color: var(--gold2);">
+    <div class="reason-title">Margin<br>Keuntungan <em style="color:var(--gold)">100%</em></div>
+    <div class="reason-desc">
+      Beli sekali, jual <strong>berkali-kali</strong>. Tidak ada harga pokok yang berulang — tidak ada biaya produksi ulang.<br><br>
+      Setiap penjualan = <strong>profit penuh masuk ke kamu.</strong>
+    </div>
+  </div>
+
+  <div class="icon-row">
+    <div class="stat-box" style="border-color: rgba(255,165,0,0.3); background: rgba(255,165,0,0.06);">
+      <span class="stat-val" style="color:var(--gold2)">100%</span>
+      <span class="stat-lbl">Profit Kamu</span>
+    </div>
+    <div class="stat-box" style="border-color: rgba(255,165,0,0.3); background: rgba(255,165,0,0.06);">
+      <span class="stat-val" style="color:var(--gold2)">1x</span>
+      <span class="stat-lbl">Modal</span>
+    </div>
+    <div class="stat-box" style="border-color: rgba(255,165,0,0.3); background: rgba(255,165,0,0.06);">
+      <span class="stat-val" style="color:var(--gold2)">∞x</span>
+      <span class="stat-lbl">Penjualan</span>
+    </div>
+  </div>
+
+  <div class="account-tag">@jasadigitalbyrul</div>
+</div>
+
+<!-- ══ SLIDE 4: CTA ══ -->
+<div class="slide" id="s4">
+  <div class="grid"></div>
+  <div class="glow-ring"></div>
+  <div class="glow-ring"></div>
+
+  <div class="cta-tag">Siap Mulai?</div>
+  <div class="cta-title">
+    Mulai Sekarang<br>
+    <span>750 Produk</span>
+    Siap Jual
+  </div>
+  <div class="cta-desc">
+    Dapatkan 750 produk digital premium dengan <strong style="color:white">lisensi jual kembali</strong> — beli sekali, profit selamanya.
+  </div>
+  <div class="cta-btn">🔗 CEK LINK DI BIO</div>
+  <div class="cta-sub">
+    <span>@jasadigitalbyrul</span> · Produk Digital · Siap Jual
+  </div>
+</div>
+
+<!-- DOTS -->
+<div class="dots">
+  <div class="dot active" onclick="showSlide(0)"></div>
+  <div class="dot" onclick="showSlide(1)"></div>
+  <div class="dot" onclick="showSlide(2)"></div>
+  <div class="dot" onclick="showSlide(3)"></div>
+  <div class="dot" onclick="showSlide(4)"></div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const btns   = document.querySelectorAll('.btn');
+  const dots   = document.querySelectorAll('.dot');
+
+  function showSlide(n) {
+    slides.forEach((s,i) => {
+      s.classList.toggle('active', i === n);
+      // re-trigger animations
+      if (i === n) {
+        const animated = s.querySelectorAll('[style*="animation"], .tag, .hook-num, .hook-word, .hook-sub, .step-label, .big-number, .emoji-big, .content-box, .icon-row, .cta-tag, .cta-title, .cta-desc, .cta-btn, .cta-sub, .swipe-hint');
+        animated.forEach(el => {
+          el.style.animation = 'none';
+          el.offsetHeight;
+          el.style.animation = '';
+        });
+      }
+    });
+    btns.forEach((b,i)  => b.classList.toggle('active', i === n));
+    dots.forEach((d,i)  => d.classList.toggle('active', i === n));
+  }
+
+  // keyboard nav
+  document.addEventListener('keydown', e => {
+    const cur = [...slides].findIndex(s => s.classList.contains('active'));
+    if (e.key === 'ArrowRight' && cur < 4) showSlide(cur + 1);
+    if (e.key === 'ArrowLeft'  && cur > 0) showSlide(cur - 1);
+  });
+</script>
+</body>
+</html>
